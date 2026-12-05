@@ -11,3 +11,6 @@
 - Do not PATCH an existing live Drive file until conditional media replacement has been verified against a disposable account. Fixture results alone are insufficient to risk overwriting an unrelated edit.
 - Keep production OAuth settings separate from test endpoints. Access to an existing My Drive folder uses explicit desktop OAuth consent; no account was authorized during development. Refresh credentials require private Linux storage (0600); no keyring integration yet.
 - Bound transfer size to 64 MiB per ordinary file for now. Report unsupported entries rather than silently deleting or converting them. A live Google interoperability check remains outstanding.
+
+- Preserve changed local bytes as a separate Drive sibling keyed by a durable operation ID rather than replacing an existing remote file. Retry reuses that ID. Resolving the canonical file is manual. Never automatically remove conflict copies or displaced local files.
+- Use inotify events and account-wide Drive change hints to schedule scans; restart establishes a fresh cursor and full scan. An hourly safety scan covers missed events. Windows-side edits under `/mnt/c` may not generate Linux notifications.

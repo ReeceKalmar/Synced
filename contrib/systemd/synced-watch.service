@@ -1,0 +1,19 @@
+# Watch one dedicated local directory and its paired Drive folder.
+# Reece Kalmar
+# Last modified: December 4 2026
+[Unit]
+Description=Watch a Synced Drive pair
+
+[Service]
+Type=simple
+# Initialize local history and authorize the pair before using the service.
+# Set SYNCED_ROOT to an absolute native Linux directory and FOLDER_ID to a dedicated folder.
+EnvironmentFile=%h/.config/synced/watch.env
+ExecStart=%h/.local/bin/synced --root ${SYNCED_ROOT} drive --remote-folder-id ${FOLDER_ID} watch --interval 60
+Restart=on-failure
+RestartSec=30s
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
