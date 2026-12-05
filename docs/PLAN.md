@@ -30,3 +30,7 @@ An incomplete listing, missing mount, permission failure or temporary absence is
 Add crates only at their first working milestone. Keep the CLI thin and the engine independent of OAuth. Before release decide retention quotas, conflict-resolution UX and supported OAuth scope; never silently prune history or increase permissions.
 
 Drive change feed reference: https://developers.google.com/workspace/drive/api/guides/manage-changes
+
+## Delivery status
+
+Implemented: offline history and restore, one-shot and watched reconciliation, conflict preservation, crash replay for downloads, bounded request retries, unified CLI and an optional systemd user service. See the crate READMEs for exact commands. Deferred: unattended canonical Drive replacement, resumable large-file transfers, OS keyring integration, and verification against a disposable live Drive account.

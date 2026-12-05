@@ -1,0 +1,30 @@
+# Build the history-aware folder synchronizer.
+# Reece Kalmar
+# Last modified: December 4 2026
+[package]
+name = "synced-cli"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "synced"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+synced-drive = { path = "../synced-drive" }
+anyhow = "1"
+serde_json = "1"
+hex = "0.4"
+blake3 = "1"
+clap = { version = "4", features = ["derive"] }
+rustix = { version = "1", features = ["fs"] }
+serde = { version = "1", features = ["derive"] }
+similar = "2"
+tempfile = "3"
+
+[dev-dependencies]
+tiny_http = "0.12"
+sha2 = "0.10"

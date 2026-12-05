@@ -1,0 +1,36 @@
+# Build the Google Drive synchronizer.
+# Reece Kalmar
+# Last modified: December 4 2026
+[package]
+name = "synced-drive"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-3-Clause"
+description = "Conservative Google Drive folder reconciliation"
+
+autobins = false
+
+[lib]
+path = "src/main.rs"
+
+[[bin]]
+name = "synced-drive"
+path = "src/standalone.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+rustix = { version = "1", features = ["event", "fs"] }
+libc = "0.2"
+base64 = "0.22"
+
+[dev-dependencies]
+tiny_http = "0.12"
