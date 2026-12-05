@@ -9,7 +9,15 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Fetch exact source archive (SHA-256 repository)
+        env:
+          REVISION: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --silent --show-error \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${REVISION}" \
+            --output "$RUNNER_TEMP/source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/source.tar.gz" --strip-components=1
       - name: Select stable Rust
         run: rustup default stable && rustup component add rustfmt clippy
       - run: cargo fmt --all -- --check
