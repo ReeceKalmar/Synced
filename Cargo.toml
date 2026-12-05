@@ -1,0 +1,10 @@
+[workspace]
+members = ["crates/synced-core"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
